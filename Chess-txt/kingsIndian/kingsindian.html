@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>King's Indian Playbook — White (KIA) & Black (KID)</title>
+<style>
+  :root{
+    --bg:#0b0d10; --card:#12151a; --text:#e7edf3; --muted:#a8b3bf; --accent:#7cc4ff; --green:#88e188; --red:#ff8a8a; --yellow:#ffd36e;
+    --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  html.light{
+    --bg:#f7fafc; --card:#ffffff; --text:#0b1220; --muted:#384453; --accent:#0066cc; --green:#1a9f1a; --red:#c44141; --yellow:#b27a00;
+    --shadow:0 6px 24px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.5}
+  header{position:sticky; top:0; z-index:2; background:linear-gradient(0deg, transparent, rgba(0,0,0,.25));}
+  .wrap{max-width:1100px; margin:0 auto; padding:24px}
+  .hero{display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between}
+  .title{font-size:clamp(24px,3vw,36px); font-weight:800; letter-spacing:.3px}
+  .muted{color:var(--muted)}
+  .toggle{display:flex; align-items:center; gap:8px; user-select:none}
+  .toggle input{width:44px; height:24px; appearance:none; background:#333; border-radius:999px; position:relative; outline:none; cursor:pointer}
+  .toggle input:checked{background:#1f6feb}
+  .toggle input::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.2s}
+  .toggle input:checked::after{left:23px}
+  .grid{display:grid; grid-template-columns:1fr; gap:18px}
+  @media(min-width:900px){ .grid{grid-template-columns:1fr 1fr} }
+  section.card{background:var(--card); border-radius:14px; box-shadow:var(--shadow); padding:20px}
+  section.card h2{margin:.2em 0 .4em; font-size:1.4rem}
+  h3{margin:1em 0 .4em; font-size:1.05rem}
+  .pill{display:inline-block; padding:6px 10px; border:1px solid rgba(255,255,255,.15); border-radius:999px; font-size:.85rem; margin:0 6px 6px 0}
+  .pill.green{border-color:rgba(136,225,136,.35)}
+  .pill.red{border-color:rgba(255,138,138,.35)}
+  .pill.yellow{border-color:rgba(255,211,110,.35)}
+  details{border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:12px 14px; background:rgba(255,255,255,.02); margin:.5em 0}
+  details summary{cursor:pointer; font-weight:600}
+  ul, ol{margin:.3em 0 .8em 1.2em}
+  .tips{display:grid; gap:12px}
+  .tip{background:rgba(255,255,255,.03); padding:12px; border-radius:10px; border:1px dashed rgba(255,255,255,.08)}
+  .row{display:flex; gap:10px; flex-wrap:wrap}
+  .klabel{font-size:.85rem; padding:2px 8px; border-radius:6px; background:rgba(124,196,255,.12); border:1px solid rgba(124,196,255,.35)}
+  .checklist label{display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:10px; cursor:pointer; transition:.15s; border:1px solid rgba(255,255,255,.08); margin:.3em 0}
+  .checklist label:hover{background:rgba(255,255,255,.04)}
+  .checklist input{margin-top:3px; transform:scale(1.1)}
+  .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:rgba(255,255,255,.06); padding:.1em .35em; border-radius:6px}
+  .code{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:rgba(0,0,0,.4); padding:12px; border-radius:10px; overflow:auto}
+  .cta{display:flex; gap:10px; flex-wrap:wrap}
+  button{background:var(--accent); color:#fff; border:none; padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:700}
+  .small{font-size:.9rem}
+  footer{opacity:.8; font-size:.9rem; padding:24px 0}
+  .warn{border-left:4px solid var(--yellow); padding-left:12px}
+  .good{border-left:4px solid var(--green); padding-left:12px}
+  .bad{border-left:4px solid var(--red); padding-left:12px}
+  .two-col{columns: 2; column-gap: 20px}
+  @media(max-width:700px){ .two-col{columns:1} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <div class="title">King’s Indian Playbook</div>
+      <div class="muted">White: King’s Indian Attack • Black: King’s Indian Defense • Built for ~1550–1600 rapid</div>
+    </div>
+    <label class="toggle" title="Toggle light/dark">
+      <span class="muted">Dark</span>
+      <input id="themeToggle" type="checkbox" />
+      <span class="muted">Light</span>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>How to use this page</h2>
+    <div class="tips two-col">
+      <div class="tip good">
+        <strong>Keep one structure, learn many plans.</strong> The King’s Indian family gives you <em>the same pawn skeleton</em> across openings. That’s perfect for blitzing reps without drowning in theory.
+      </div>
+      <div class="tip warn">
+        <strong>Move‑order matters.</strong> With Black, your Pirc → KID approach is fine, but be aware of early <span class="kbd">c4</span>/<span class="kbd">f3</span> lines and London/Colle setups; see “Move‑order notes”.
+      </div>
+      <div class="tip">
+        <strong>Study plan included.</strong> Use the checklists; they save to your browser. Play mostly 10|0 or 5|3 while learning; add 3|0 to stress‑test your plans (details below).
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- WHITE: KIA -->
+    <section class="card">
+      <h2>White — King’s Indian Attack (KIA)</h2>
+      <div class="row">
+        <span class="pill">Typical shell: <strong>Nf3, g3, Bg2, d3, O‑O, Nbd2, e4</strong></span>
+        <span class="pill green">You attack kingside</span>
+        <span class="pill yellow">Best vs …e6/…c5 setups</span>
+      </div>
+
+      <h3>Core plans & pawn breaks</h3>
+      <ul>
+        <li><strong>e4–e5</strong> to clamp the center; follow with <strong>Re1, h4–h5, Nf1–h2–g4</strong>, and piece piles on <strong>g/h‑files</strong>.</li>
+        <li>If Black fights for d5 with …c5/…d5, play <strong>c3</strong> (or <strong>c4</strong> vs …d5 lines) to control the center and prepare e5.</li>
+        <li>Versus kingside fianchetto (…g6), aim for <strong>h4–h5</strong> to soften g6 and typical sac ideas on <strong>h5/h6</strong>.</li>
+        <li>Don’t rush g4 if your king is still in the center; castle first, then launch.</li>
+      </ul>
+
+      <h3>Typical maneuvers</h3>
+      <ul class="two-col">
+        <li><strong>Nf1–h2–g4</strong> (or <strong>e3–g4</strong>) to target <strong>h6/f6</strong>.</li>
+        <li><strong>Qe2–g4–h4</strong> or <strong>Qe2–f3–g4</strong> to build mate threats.</li>
+        <li><strong>Bc1–g5–h4</strong> to provoke …g5 or fix weaknesses; or <strong>Bc1–e3–h6</strong> vs …g6.</li>
+        <li><strong>a4</strong> vs …b5 to stop queenside counterplay.</li>
+      </ul>
+
+      <h3>Recommended move orders</h3>
+      <details>
+        <summary>Universal KIA (minimize theory)</summary>
+        <div class="code">
+[White wants the KIA shell with flexibility]
+1. Nf3 d5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. d3 O-O 6. Nbd2 c5 7. e4 Nc6 8. Re1
+        </div>
+        <p>From here you decide: <strong>e5</strong> if you’re ready to attack, or <strong>c3</strong> first to restrain …d4.</p>
+      </details>
+      <details>
+        <summary>KIA vs French/Sicilian structures</summary>
+        <ul>
+          <li><strong>…e6/…d5 (French‑style)</strong>: Go <span class="kbd">Nd2–f1–h2–g4</span>, <span class="kbd">h4–h5</span>, and push <strong>e5</strong> when dxe5 is unfavourable for Black.</li>
+          <li><strong>…c5 (Sicilian‑style)</strong>: Insert <strong>c3</strong>, keep d4 under control, then prepare <strong>e5</strong>. Use <strong>a4</strong> vs …b5.</li>
+        </ul>
+      </details>
+
+      <h3>Common errors around 1500</h3>
+      <ul class="bad">
+        <li>Launching <strong>h4–h5</strong> without finishing development or controlling <strong>e5/d4</strong>.</li>
+        <li>Ignoring Black’s queenside expansion (…b5/…c4). Answer with <strong>a4</strong>, keep <strong>b5</strong> under watch.</li>
+        <li>Trading your dark‑squared bishop for nothing; it’s your main attacker in KIA structures.</li>
+      </ul>
+
+      <h3>What to study (White)</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-key="kia-games-fischer"> Model KIA games by <strong>Fischer</strong> (plans: e5, h4–h5, Nf1–h2–g4).</label>
+        <label><input type="checkbox" data-key="kia-vs-french"> KIA vs French setup: timing of <strong>e5</strong> and the <strong>Bxh6</strong> idea vs …g6.</label>
+        <label><input type="checkbox" data-key="kia-structures"> Spot the structure: when to prefer <strong>c3</strong> vs <strong>c4</strong>.</label>
+        <label><input type="checkbox" data-key="kia-endgames"> Endgames after locked center: how to switch to a <strong>queenside bind</strong> if attack fails.</label>
+      </div>
+
+      <h3>White cheat‑sheet triggers</h3>
+      <ul>
+        <li>If Black has …g6/Bg7: consider <strong>Bxh6</strong> exchange only if it <em>opens lines</em> or wins time; otherwise keep the bishop.</li>
+        <li>If Black plays …c5 and …d5 early, answer with <strong>c3</strong>, <strong>Re1</strong>, then <strong>e5</strong> when <em>dxe5</em> fails.</li>
+        <li>Play <strong>a4</strong> the moment …b5 appears or is imminent.</li>
+      </ul>
+
+      <h3>PGN skeleton (White KIA)</h3>
+      <div class="code" id="pgnKIA">
+[Event "?"]
+[Site "?"]
+[Result "*"]
+1. Nf3 d5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. d3 O-O 6. Nbd2 c5 7. e4 Nc6 8. Re1 (8... b5 9. e5 Nd7 10. Nf1 a5 11. h4) *
+      </div>
+      <div class="cta"><button data-copy="#pgnKIA">Copy KIA PGN</button></div>
+    </section>
+
+    <!-- BLACK: KID -->
+    <section class="card">
+      <h2>Black — King’s Indian Defense (KID)</h2>
+      <div class="row">
+        <span class="pill">Core shell: <strong>Nf6, g6, Bg7, d6, O‑O</strong></span>
+        <span class="pill green">You attack kingside</span>
+        <span class="pill yellow">White races queenside</span>
+      </div>
+
+      <h3>Essential KID ideas</h3>
+      <ul>
+        <li><strong>…e5</strong> vs Classical setups; if <strong>d5</strong> locks, plan <strong>…f5</strong> and a kingside storm.</li>
+        <li><strong>…c5</strong> break against Sämisch, Four‑Pawns, and Fianchetto lines to fight for d4 and queenside space.</li>
+        <li>Piece play: <strong>…Nh5–f4</strong>, <strong>…Na6–c5</strong>, <strong>…Bf8–h6</strong> (to trade the g5‑e3 bishop), rook lifts <strong>…Rf7–g7</strong>.</li>
+        <li>Play on <em>both</em> wings: clamp the center first; don’t attack with a loose center.</li>
+      </ul>
+
+      <h3>Move‑order notes (including Pirc → KID)</h3>
+      <details open>
+        <summary>Safe route vs 1.d4</summary>
+        <p><strong>1…Nf6 2…g6 3…Bg7 4…d6</strong> is the cleanest way to KID while avoiding some Pirc‑only issues. If you start with <strong>1…d6</strong> (Pirc move order), be ready for early <strong>c4</strong> and London/Colle/Torre setups without <span class="kbd">c4</span>.</p>
+      </details>
+      <details>
+        <summary>Handling non‑c4 systems (London/Colle/Torre)</summary>
+        <ul>
+          <li>Develop KID‑style but hit the center: <strong>…e5</strong> early is good if White hasn’t played c4. Often follow with <strong>…c6</strong>/<strong>…d5</strong> ideas or <strong>…exd4</strong> and press the <strong>e4</strong> square.</li>
+          <li>Versus <strong>Bf4</strong> systems, <strong>…c5</strong> and <strong>…Qb6</strong> ideas gain queenside space and challenge b2.</li>
+        </ul>
+      </details>
+
+      <h3>Versus main White setups</h3>
+      <details>
+        <summary>Classical (…e5 → Mar del Plata)</summary>
+        <ul>
+          <li>Tabiya: <span class="kbd">1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O‑O 6.Be2 e5 7.O‑O Nc6 8.d5 Ne7</span>.</li>
+          <li>Plan: <strong>…f5</strong>, then <strong>…f4</strong>/<strong>…g5</strong> with <strong>…Nh5–f4</strong>. Watch White’s queenside: answer <strong>a4</strong> with <strong>…a5</strong>, meet <strong>b4</strong> timely with <strong>…a5</strong>/<strong>…axb4</strong>.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Fianchetto (g3, Bg2)</summary>
+        <ul>
+          <li>Reliable plan: early <strong>…c5</strong>, sometimes <strong>…a6, …Rb8, …b5</strong>. Keep pressure on <strong>d4</strong>.</li>
+          <li>Piece trade <strong>…Bg4</strong> can be strong to annoy <strong>Nf3</strong> and win dark‑square control.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sämisch (f3)</summary>
+        <ul>
+          <li>Hit the light squares: <strong>…c5</strong> and queenside play; prepare <strong>…a6, …Rb8, …b5</strong>. Watch <strong>g4</strong> breaks; answer with <strong>…h5</strong> or timely center strikes.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Four Pawns (f4)</summary>
+        <ul>
+          <li>Counter fast: <strong>…c5</strong> and <strong>…Nc6</strong>, challenge <strong>d4/e5</strong>. Don’t allow a free steamroll.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Averbakh/Bg5 systems</summary>
+        <ul>
+          <li>Break with <strong>…c5</strong>, consider <strong>…h6</strong> to ask the bishop, and aim for <strong>…e6</strong>/<strong>…Nc6</strong> set‑ups that control <strong>d4</strong>.</li>
+        </ul>
+      </details>
+
+      <h3>Common errors around 1500</h3>
+      <ul class="bad">
+        <li>Attacking with <strong>…f5</strong> before your center is fixed. First secure with <strong>…e5</strong> (or prepare <strong>…c5</strong>).</li>
+        <li>Letting White’s queenside roll (<strong>a4, b4, c5</strong>) without counterplay. Use <strong>…a5</strong> and pressure on <strong>c4</strong>/<strong>d4</strong>.</li>
+        <li>Trading the dark‑squared bishop for nothing; it’s your key defender and attacker.</li>
+      </ul>
+
+      <h3>What to study (Black)</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-key="kid-mardelplata"> Mar del Plata plan: <strong>…e5, …f5, …Nh5–f4</strong>; handling <strong>b4–c5</strong> attacks.</label>
+        <label><input type="checkbox" data-key="kid-fianchetto"> Fianchetto systems: <strong>…c5</strong> structures, when to go <strong>…a6/…b5</strong>.</label>
+        <label><input type="checkbox" data-key="kid-samish"> Sämisch: defensive resources vs <strong>g4</strong>, the <strong>…h5</strong> clamp, and queenside expansion.</label>
+        <label><input type="checkbox" data-key="kid-non-c4"> Anti‑c4 setups: playing early <strong>…e5</strong> and hitting the dark squares.</label>
+      </div>
+
+      <h3>Black cheat‑sheet triggers</h3>
+      <ul>
+        <li>If White plays <strong>d5</strong> after <strong>…e5</strong>, you almost always pivot to <strong>…f5</strong> and kingside expansion.</li>
+        <li>Against <strong>f3</strong>/<strong>f4</strong> systems, strike with <strong>…c5</strong> quickly to avoid a space squeeze.</li>
+        <li>Use <strong>…a5</strong> to slow <strong>a4–b4</strong> queenside storms.</li>
+      </ul>
+
+      <h3>PGN skeleton (Black KID)</h3>
+      <div class="code" id="pgnKID">
+[Event "?"]
+[Site "?"]
+[Result "*"]
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. Ne1 Nd7 10. f3 f5 11. Be3 f4 12. Bf2 g5 *
+      </div>
+      <div class="cta"><button data-copy="#pgnKID">Copy KID PGN</button></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Pattern pack — tactical & strategic motifs</h2>
+    <div class="two-col">
+      <ul>
+        <li><strong>Dark‑square fight:</strong> For Black, <strong>…Nh5–f4</strong> and <strong>…Bf8–h6</strong>; for White, keep <strong>Bc1</strong> aimed at h6/e3 ideas.</li>
+        <li><strong>Exchange sacs:</strong> Black’s <strong>…Rxf3</strong> or <strong>…Rxf4</strong> to rip files; White’s <strong>Rxf6</strong> to break the king cover.</li>
+        <li><strong>Pawn storms with a locked center:</strong> Time your pawn pushes only after you’ve won key squares behind them.</li>
+        <li><strong>Break quality:</strong> <em>Good</em> breaks come with pieces behind them; avoid lone pawn lunges.</li>
+      </ul>
+      <ul>
+        <li><strong>Typical sacs vs …g6:</strong> White’s <strong>Bxh6</strong>, <strong>Qd2–h6</strong>, <strong>Ng5</strong>; Black’s <strong>…Bxh3</strong> and mating nets on the dark squares.</li>
+        <li><strong>Endgames:</strong> In KID, knights can outshine bishops in locked centers. Keep favorable minor‑piece imbalances.</li>
+        <li><strong>Prophylaxis:</strong> Always ask: “What’s their next pawn lever?” Then either stop it or race on the other wing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4‑week study & play plan</h2>
+    <div class="checklist">
+      <label><input type="checkbox" data-key="wk1"> <strong>Week 1:</strong> Learn the shells (KIA & KID), play only 10|0 or 5|3. After each game, mark where the <em>first</em> pawn break should have happened.</label>
+      <label><input type="checkbox" data-key="wk2"> <strong>Week 2:</strong> Focus on KID vs Classical and Fianchetto. Memorize 2–3 tabiyas and the next 5 moves by plan, not by rote.</label>
+      <label><input type="checkbox" data-key="wk3"> <strong>Week 3:</strong> KIA vs French/Sicilian setups; practice the <strong>e5</strong> clamp and <strong>h4–h5</strong> attacks.</label>
+      <label><input type="checkbox" data-key="wk4"> <strong>Week 4:</strong> Add Sämisch/Four‑Pawns and anti‑c4 systems. Start mixing in 3|0 (20–30% of games) to test speed & pattern recall.</label>
+    </div>
+    <h3>Daily micro‑routine (25–35 minutes)</h3>
+    <ol>
+      <li><strong>5–8 min tactics</strong> (filters: “deflection”, “sacrifice”, “king attack”).</li>
+      <li><strong>2 min review</strong> of your KIA/KID “triggers” (cheat‑sheets above).</li>
+      <li><strong>1–2 games</strong> 10|0 or 5|3.</li>
+      <li><strong>5 min post‑mortem</strong>: find the moment you should have played <strong>e5/c5/f5</strong> and annotate it.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Rapid vs Blitz — what actually helps?</h2>
+    <div class="tips">
+      <div class="tip good"><strong>Rapid (10|0, 5|3):</strong> Best for learning <em>when</em> to play <strong>e5/c5/f5</strong> and for calculating sacs. Your rating stability comes from here.</div>
+      <div class="tip"><strong>Blitz (3|0):</strong> Excellent for <em>pattern recognition</em> and playing the plan without second‑guessing. Use it to drill tabiyas you already studied.</div>
+      <div class="tip warn"><strong>Recommended split while learning:</strong> ~<strong>70–80% rapid</strong>, <strong>20–30% blitz</strong>. Add more blitz once your plans feel automatic.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Quick “first‑principles” checklist</h2>
+    <div class="two-col">
+      <ul>
+        <li><strong>Don’t attack a mobile center.</strong> Lock or fix it <em>first</em>, then flank.</li>
+        <li><strong>Trade to help your plan.</strong> Black: consider <strong>…Bxh6</strong>/<strong>…Bh6</strong> trades only when dark squares become dominant. White: keep attacker bishops.</li>
+        <li><strong>Use a5/a4 as brakes.</strong> Slow the opponent’s wing before launching yours.</li>
+        <li><strong>Rooks behind pawn storms.</strong> Lift and swing (Re1–e4–h4 / …Rf7–g7).</li>
+      </ul>
+      <ul>
+        <li><strong>Time your breaks:</strong> play <strong>…e5</strong> vs Classical, <strong>…c5</strong> vs Sämisch/Four‑Pawns/Fianchetto, and <strong>…e5</strong> early vs non‑c4 systems.</li>
+        <li><strong>King safety > tempo grabs.</strong> Castle before loosening your pawn cover.</li>
+        <li><strong>Know 2 plans per setup.</strong> If Plan A is blocked, you instantly pivot to Plan B.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Common pitfalls & quick fixes</h2>
+    <div class="two-col">
+      <ul class="bad">
+        <li>Black plays <strong>…f5</strong> with a loose center ➜ <em>Fix:</em> get <strong>…e5</strong> or <strong>…c5</strong> in first.</li>
+        <li>White pushes <strong>h4–h5</strong> while undeveloped ➜ <em>Fix:</em> castle and coordinate first.</li>
+        <li>Forgetting the other wing ➜ <em>Fix:</em> Toss in <strong>a4/a5</strong> “air brakes” before your own pawn storm.</li>
+      </ul>
+      <ul class="good">
+        <li>Use <strong>pre‑commits</strong> in blitz: decide your lever by move 7–8 based on structure.</li>
+        <li><strong>Annotate one moment</strong> per game where your main lever was right/wrong; that single note accelerates pattern memory.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="muted">
+    Built for a focused King’s Indian month(s). Save this file offline; your progress is stored locally in your browser.
+  </footer>
+</main>
+
+<script>
+  // Theme
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('kia_kid_theme') || 'dark';
+  if(savedTheme === 'light'){ root.classList.add('light'); themeToggle.checked = true; }
+  themeToggle.addEventListener('change', () => {
+    root.classList.toggle('light', themeToggle.checked);
+    localStorage.setItem('kia_kid_theme', themeToggle.checked ? 'light' : 'dark');
+  });
+
+  // Persist checklists
+  document.querySelectorAll('input[type="checkbox"][data-key]').forEach(cb=>{
+    const key = 'kia_kid_' + cb.dataset.key;
+    cb.checked = localStorage.getItem(key) === '1';
+    cb.addEventListener('change', ()=> localStorage.setItem(key, cb.checked ? '1':'0'));
+  });
+
+  // Copy PGN buttons
+  document.querySelectorAll('button[data-copy]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const sel = btn.getAttribute('data-copy');
+      const el = document.querySelector(sel);
+      const text = el ? el.textContent.trim() : '';
+      try{
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(()=>btn.textContent=old, 1200);
+      }catch(e){
+        alert('Copy failed. Select and copy manually.');
+      }
+    });
+  });
+</script>
+</body>
+</html>

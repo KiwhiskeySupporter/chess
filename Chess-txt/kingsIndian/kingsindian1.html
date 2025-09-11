@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>King’s Indian — Notes in Words (White & Black)</title>
+<style>
+  :root{
+    --bg:#0b0d10; --paper:#11161c; --ink:#e8edf3; --muted:#a7b2bf; --accent:#7cc4ff;
+    --good:#8bd48b; --warn:#ffd36e; --bad:#ff8f8f; --rule:rgba(255,255,255,.08);
+    --shadow:0 10px 36px rgba(0,0,0,.35); --maxw:920px;
+  }
+  html.light{
+    --bg:#f7fafc; --paper:#ffffff; --ink:#0b1220; --muted:#415165; --accent:#0066cc;
+    --good:#1a9f1a; --warn:#b27a00; --bad:#c44141; --rule:rgba(0,0,0,.08); --shadow:0 8px 26px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;}
+  header{position:sticky; top:0; z-index:2; background:linear-gradient(180deg, rgba(0,0,0,.35), transparent);}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:24px}
+  .card{background:var(--paper); border-radius:14px; box-shadow:var(--shadow); padding:24px; margin:18px 0}
+  h1{margin:.2em 0 .3em; font-size:clamp(24px,3vw,34px)}
+  h2{margin:1.2em 0 .35em; font-size:clamp(18px,2.4vw,24px)}
+  h3{margin:1em 0 .25em; font-size:clamp(16px,2vw,20px)}
+  p{margin:.6em 0}
+  .muted{color:var(--muted)}
+  hr{border:none; border-top:1px solid var(--rule); margin:18px 0}
+  .toggle{display:flex; gap:8px; align-items:center; user-select:none}
+  .toggle input{width:42px; height:24px; appearance:none; background:#333; border-radius:999px; position:relative; outline:none; cursor:pointer}
+  .toggle input:checked{background:#1f6feb}
+  .toggle input::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.2s}
+  .toggle input:checked::after{left:21px}
+  .note{padding:12px 14px; border-left:4px solid var(--accent); background:rgba(124,196,255,.08); border-radius:10px}
+  .good{border-left-color:var(--good); background:rgba(139,212,139,.08)}
+  .warn{border-left-color:var(--warn); background:rgba(255,211,110,.08)}
+  .bad{border-left-color:var(--bad); background:rgba(255,143,143,.08)}
+  .lead{font-size:1.05rem}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .toc a{display:block; padding:6px 10px; border:1px solid var(--rule); border-radius:8px; margin:6px 0}
+  @media print{
+    header, .toggle{display:none}
+    .card{box-shadow:none; border:1px solid var(--rule)}
+    body{background:#fff;color:#000}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+    <div>
+      <h1>King’s Indian — Notes You Can Read</h1>
+      <div class="muted">White: King’s Indian Attack • Black: King’s Indian Defense • Move‑order tips + attacking ideas + pitfalls</div>
+    </div>
+    <label class="toggle" title="Toggle light/dark">
+      <span class="muted">Dark</span>
+      <input id="themeToggle" type="checkbox" />
+      <span class="muted">Light</span>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>What this page is</h2>
+    <p class="lead">
+      A words‑only guide to the King’s Indian <em>family</em>. You’ll learn what plans you’re aiming for from both sides, when pawn storms actually work, and why your move order with Black
+      should usually be <strong>1…Nf6, 2…g6, 3…Bg7, 4…d6</strong> against <strong>1.d4</strong>.
+    </p>
+    <div class="note">
+      <strong>Move‑order reminder (your quote, expanded):</strong> Your Pirc → KID approach is fine, but when White starts with 1.d4 you generally prefer
+      <strong>…Nf6 → …g6 → …Bg7 → …d6</strong>. It reaches a clean King’s Indian without inviting some Pirc‑only sidelines.
+      If White avoids <span class="muted">c4</span> (London/Colle/Torre), get space with an <strong>early …e5</strong>, claim the dark squares, and only then decide whether to play …c5 or …f5.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>First principles of the King’s Indian (both sides)</h2>
+    <p><strong>The structure comes first.</strong> In almost every KID or KIA, both sides castle short and the center becomes either flexible or locked. Your plans flow from whether the center is <em>open</em>, <em>fixed</em>, or <em>about to close</em>.</p>
+    <p><strong>When does a pawn storm make sense?</strong> Pawn storms work when the center is <em>stable</em> (often locked) and you have pieces behind the pawns to support the advance. If the center is mobile and you rush pawns at the king, you’ll be hit by a central break and your own king will be the one in danger.</p>
+    <p><strong>The race of wings.</strong> In classical KID positions, Black attacks the kingside (<em>…f5, …g5, …f4</em>) while White expands on the queenside (<em>a4, b4, c5</em>). Both attacks are correct—who wins depends on <em>tempi</em> and who opens lines first without loosening the king.</p>
+    <p><strong>Dark‑square vs light‑square logic.</strong> With Black you fight for dark squares around <em>e5–f4–h4</em>; with White you aim at the light squares behind Black’s kingside once you’ve fixed the center. This color‑complex battle explains many piece maneuvers and trades on both sides.</p>
+    <hr/>
+    <div class="note good">
+      <strong>Rule of thumb:</strong> <em>Fix the center, then flank.</em> If you can’t fix it, hit the center instead of launching a flank attack.
+    </div>
+  </section>
+
+  <section class="card" id="black">
+    <h2>Playing the King’s Indian as <em>Black</em></h2>
+
+    <h3>1) Getting there safely (your move order)</h3>
+    <p>
+      Against <strong>1.d4</strong>, choose <strong>1…Nf6, 2…g6, 3…Bg7, 4…d6</strong>. This avoids some Pirc‑style sidelines that arise after <em>1…d6</em> and makes it hard for White to steer you away from familiar structures.
+      If White plays systems without <em>c4</em> (London/Colle/Torre), answering with an <strong>early …e5</strong> is principled: you claim space, restrict <em>Bf4</em>/<em>Bg5</em>, and prepare either <em>…c6–…d5</em> or a later <em>…f5</em>, depending on how White reacts.
+    </p>
+
+    <h3>2) Your main plan vs the Classical KID (with c4, Nc3, e4)</h3>
+    <p>
+      After you reach a standard tabiya—king castled on g8, pawns on <em>d6/e5</em>—White often advances <strong>d5</strong> and locks the center. That’s your cue to aim for
+      <strong>…f5</strong>, typically supported by <em>…Nh5–f4</em> or <em>…Rf7–g7</em> rook lifts. The sequence is simple to remember:
+      <em>fix the center with …e5, bring pieces behind the pawn storm, then push …f5</em>.
+      Your attack is real because lines toward h2 and g2 can open with <em>…g5–…g4</em> or sacrifices on <em>f3</em>/<em>g3</em>.
+    </p>
+    <p class="note warn">
+      <strong>Don’t skip steps:</strong> launching <em>…f5</em> without securing the center lets White reply with a strong central break like <em>c5</em> or <em>exf5 followed by c5</em>, when your king becomes target #1.
+    </p>
+
+    <h3>3) If White fianchettos (Fianchetto Variation)</h3>
+    <p>
+      When White plays <em>g3, Bg2</em>, your most reliable plan is queenside activity with an <strong>early …c5</strong>, sometimes gaining space with <em>…a6, …Rb8, …b5</em>.
+      The point is to challenge <em>d4</em> and stop White from freezing the queenside. You’ll often trade one set of minor pieces and play on open files, rather than a pure kingside pawn storm.
+    </p>
+
+    <h3>4) If White plays the Sämisch (f3) or Four Pawns (f4)</h3>
+    <p>
+      Against <strong>f3</strong> or <strong>f4</strong> systems, do not drift. Strike with <strong>…c5</strong> quickly and fight for <em>d4/e5</em>. The Sämisch tries to clamp your kingside breaks; you respond by hitting the light squares and the queenside, often with
+      <em>…a6, …Rb8, …b5</em>. If White throws <em>g4</em> at you, consider <em>…h5</em> to fix the wing and hit back in the center.
+    </p>
+
+    <h3>5) Versus London/Colle/Torre (no c4)</h3>
+    <p>
+      These systems are less threatening if you remember one sentence: <strong>play …e5 early, take dark squares, and make White prove a plan.</strong>
+      After …e5 you can aim for <em>…c6–…d5</em> to equalize space, or if White locks with <em>d5</em> you can maneuver toward a familiar kingside plan with <em>…f5</em>. Your dark‑squared bishop is precious; avoid trading it for a knight without a concrete reason.
+    </p>
+
+    <h3>6) What usually goes wrong for Black (so you can avoid it)</h3>
+    <p class="note bad">
+      The classic self‑destruct is <strong>…f5 too soon</strong> with a fluid center. The second is ignoring White’s queenside rush—<em>a4, b4, c5</em>—until files open on your king.
+      Slow it with <strong>…a5</strong> at the right moment, and keep an eye on the <em>c4/d4</em> squares so that White can’t get a free hand.
+    </p>
+    <p>
+      Finally, do not give up your dark‑squared bishop casually. It helps defend your king and anchors your attack along <em>h6–e3–c1</em> diagonals. If you trade it, you must get time, squares, or concrete tactics in return.
+    </p>
+  </section>
+
+  <section class="card" id="white">
+    <h2>Playing the King’s Indian Attack as <em>White</em></h2>
+
+    <h3>1) The KIA shell and what it’s for</h3>
+    <p>
+      The KIA is a flexible setup: <em>Nf3, g3, Bg2, d3, O‑O, Nbd2, e4</em>. You’re not winning the center by force; you’re <em>controlling</em> it and preparing a kingside initiative.
+      The usual dream is to advance <strong>e4–e5</strong> to fix Black’s pawn on <em>e6</em> or <em>e5</em>, then regroup your pieces (often <em>Nf1–h2–g4</em> and <em>Qe2–g4–h4</em>) and aim at the king.
+    </p>
+
+    <h3>2) How the kingside attack actually happens</h3>
+    <p>
+      Once the center is stable, you create contact with <strong>h4–h5</strong> or sacrifice time/material to open the <em>h</em>-file. Your dark‑squared bishop is a main attacker; routes like <em>Bc1–e3–h6</em> or <em>Bc1–g5–h4</em> either trade a key defender or provoke pawn weaknesses.
+      A typical finish is doubling heavy pieces on the <em>h</em>-file while a knight lands on <em>g4/e4</em>.
+    </p>
+    <p class="note warn">
+      Don’t start the pawn storm with your king stuck in the center, and don’t push pawns if Black can hit back with a strong central break. Castle, coordinate, and only then go.
+    </p>
+
+    <h3>3) Best targets for the KIA</h3>
+    <p>
+      The KIA shines against <em>…e6/…c5</em> structures (French‑ or Sicilian‑style). Against …e6‑…d5 you clamp with <strong>e5</strong>, redeploy a knight via <em>d2–f1–h2–g4</em>, and prepare <em>h4–h5</em>. Against …c5 you often add <em>c3</em> to restrain …d4 and to keep your king safe while you arrange the attack.
+      If Black fianchettos …g6, you can consider the thematic <strong>Bxh6</strong> only when it <em>opens lines or wins time</em>; if not, keep the bishop—trading your best attacker for nothing is a common mistake.
+    </p>
+
+    <h3>4) What you must watch out for as White</h3>
+    <p class="note bad">
+      The main dangers are twofold: (a) you forget about Black’s queenside play and get hit by …b5–…c4, or (b) you rush <em>h4–h5</em> and get punished by a central break. If Black gets …c5 with pressure on <em>d4</em> while you’re still arranging pieces, slow down, add <em>c3</em>, and only then resume the kingside plan.
+    </p>
+    <p>
+      Also avoid trading your dark‑squared bishop without a reason. It points at the king and supports tactics on <em>h6/f7</em>. If you do trade it, it should crack open the king or result in clear positional gains.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Pawn‑storm mechanics in one sitting</h2>
+    <p>
+      A <em>good</em> pawn storm is not just shoving pawns. It’s a <strong>file‑opening operation</strong> backed by pieces. First you secure the center; then you place rooks behind the pawns and knights on squares that appear when files open.
+      For Black in the KID, the engine of the attack is <strong>…f5</strong> after …e5 has fixed the center. For White in the KIA, the engine is <strong>h4–h5</strong> once <em>e5</em> limits Black’s counterplay.
+    </p>
+    <p>
+      The defender’s best resource is a counter‑break on the <em>other</em> side. Expect White to push <em>a4, b4, c5</em> versus your kingside plans as Black, and expect Black to hit the center or queenside with <em>…c5/…b5</em> versus your KIA. Good players time their storm so that their own files open first.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Quick cautions you can read before every game</h2>
+    <p class="note bad"><strong>Don’t attack a mobile center.</strong> If pawns can still advance in the middle, make them commit first or hit the center yourself.</p>
+    <p class="note warn"><strong>Don’t neglect the other wing.</strong> A single tempo like <em>a4</em> (as White) or <em>…a5</em> (as Black) can slow the opponent’s race by 3–4 moves.</p>
+    <p class="note good"><strong>Trade to further your plan.</strong> Black often benefits from exchanging White’s dark‑squared bishop; White often avoids that trade unless it opens files.</p>
+    <p class="note warn"><strong>Rooks belong behind storms.</strong> Don’t push pawns with rooks asleep on their starting squares—lift and swing first.</p>
+  </section>
+
+  <section class="card">
+    <h2>If you’re mixing time controls</h2>
+    <p>
+      Use <strong>10|0 or 5|3</strong> for learning when to play <em>e5/c5/f5</em>; add some <strong>3|0</strong> to force yourself to choose a plan quickly and build pattern memory.
+      After each game, write one sentence: “My first correct pawn break was ___ on move __.” That single note accelerates improvement in these structures.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Mini summary — from each side in one paragraph</h2>
+    <p><strong>Black (KID):</strong> Reach it cleanly with <em>…Nf6, …g6, …Bg7, …d6</em>. If White plays systems without <em>c4</em>, hit with an early <em>…e5</em> and claim dark squares. Against the Classical, fix the center with <em>…e5</em>, then storm with <em>…f5</em> supported by <em>…Nh5–f4</em> and rook lifts; don’t forget queenside brakes like <em>…a5</em>. Against Fianchetto/Sämisch/Four‑Pawns, prioritize <em>…c5</em> and queenside play to stop a space squeeze. Never attack while your center is loose.</p>
+    <p><strong>White (KIA):</strong> Shell up with <em>Nf3, g3, Bg2, d3, O‑O, Nbd2, e4</em>. Your main idea is <em>e5</em> to fix the center and then <em>h4–h5</em> with pieces swinging toward the king (<em>Nf1–h2–g4, Qe2–g4–h4</em>, bishop to <em>e3/h6</em>). Use <em>c3</em> against …c5 to keep <em>d4</em> under control. Respect Black’s queenside counterplay; a timely <em>a4</em> can buy you the moves you need. Keep your dark‑squared bishop unless trading it cracks the king.</p>
+  </section>
+
+  <footer class="muted" style="text-align:center; padding:18px 0;">
+    Save this file offline. Read the summary before each session, then play your games with the “fix the center, then flank” mantra.
+  </footer>
+</main>
+
+<script>
+  // Theme toggle with memory
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('kid_words_theme') || 'dark';
+  if(saved === 'light'){ root.classList.add('light'); themeToggle.checked = true; }
+  themeToggle.addEventListener('change', ()=>{
+    root.classList.toggle('light', themeToggle.checked);
+    localStorage.setItem('kid_words_theme', themeToggle.checked ? 'light' : 'dark');
+  });
+</script>
+</body>
+</html>
