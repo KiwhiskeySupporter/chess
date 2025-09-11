@@ -1,0 +1,119 @@
+Positional Chess Quick Reference
+
+Core Questions (every move):
+
+What changed?
+
+What’s my worst piece and how do I improve it?
+
+What does my opponent want?
+
+Evaluation Framework:
+
+Material & King Safety (blunders override all).
+
+Pawn Structure (isolated, doubled, backward, passers).
+
+Space & Mobility (who controls squares, piece freedom).
+
+Squares & Complexes (outposts, weak color).
+
+Open Files & Diagonals (rooks, bishops).
+
+Worst Piece (improve it).
+
+Pawn Breaks (c4/c5, e4/e5, f4/f5, b4/b5).
+
+Techniques:
+
+Improve the worst piece first.
+
+Prophylaxis: stop their plan before starting yours.
+
+Fix weaknesses with pawn moves, then attack them.
+
+Good Knight vs Bad Bishop: lock pawns, keep knight.
+
+Outposts: occupy and defend them.
+
+Exchanges: trade into endgames when better, trade for relief when cramped, keep pieces when attacking.
+
+Manage tension: don’t release unless it benefits you.
+
+Space: with space, avoid trades; without, exchange or break.
+
+Typical Structures:
+
+Carlsbad: White → minority attack b4–b5.
+
+IQP: Blockade d4/d5, trade pieces, pressure pawn.
+
+Good Knight vs Bad Bishop: Fix pawns, keep knight.
+
+Planning Steps:
+
+Note static features.
+
+Identify worst piece, plan to improve.
+
+Spot candidate pawn breaks.
+
+Choose 2–3 candidate plans.
+
+Calculate short forcing lines.
+
+Commit, reevaluate after 3–4 moves.
+
+Calculation Rules:
+
+Force-first: checks, captures, threats.
+
+Stop when evaluation stabilizes.
+
+Visualize the final picture.
+
+Conversion:
+
+Aim for two-result positions (safe win/draw).
+
+Fix & improve continuously.
+
+Dominate by taking away squares.
+
+Trade into endgames if static; keep pieces if dynamic.
+
+Don’t rush—remove counterplay first.
+
+Endgames to Practice:
+
+Knight vs bad bishop.
+
+Opposite-colored bishops.
+
+Rook activity > material.
+
+Outside passer technique.
+
+Common Mistakes:
+
+Resolving tension too early.
+
+Ignoring worst piece.
+
+Trading the wrong piece.
+
+No plan in equal positions.
+
+Overusing engines.
+
+Decision Card:
+
+Static: Structure, squares, files, king safety.
+
+Dynamic: Initiative, development, activity.
+
+Plan: Improve worst piece → prepare break → execute.
+
+Discipline: Keep tension until it favors you.
+
+Conversion: Kill counterplay first, then cash in.

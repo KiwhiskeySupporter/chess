@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>King’s Indian — First 10 Moves in Words (Black & White)</title>
+<style>
+  :root{
+    --bg:#0b0d10; --paper:#0f141a; --ink:#e8edf3; --muted:#9fb0c2; --accent:#7cc4ff;
+    --good:#8bd48b; --warn:#ffd36e; --bad:#ff8f8f; --rule:rgba(255,255,255,.10);
+    --shadow:0 10px 36px rgba(0,0,0,.35); --maxw:960px;
+  }
+  html.light{
+    --bg:#f7fafc; --paper:#ffffff; --ink:#0b1220; --muted:#415165; --accent:#0066cc;
+    --good:#1a9f1a; --warn:#b27a00; --bad:#c44141; --rule:rgba(0,0,0,.12); --shadow:0 8px 26px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;}
+  header{position:sticky; top:0; z-index:2; background:linear-gradient(180deg, rgba(0,0,0,.35), transparent);}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:24px}
+  .card{background:var(--paper); border-radius:14px; box-shadow:var(--shadow); padding:22px; margin:16px 0}
+  h1{margin:.2em 0 .3em; font-size:clamp(24px,3vw,34px)}
+  h2{margin:1.1em 0 .4em; font-size:clamp(18px,2.2vw,24px)}
+  h3{margin:.9em 0 .2em; font-size:clamp(16px,2vw,20px)}
+  p{margin:.6em 0}
+  .muted{color:var(--muted)}
+  hr{border:none; border-top:1px solid var(--rule); margin:18px 0}
+  .toggle{display:flex; gap:8px; align-items:center; user-select:none}
+  .toggle input{width:42px; height:24px; appearance:none; background:#333; border-radius:999px; position:relative; outline:none; cursor:pointer}
+  .toggle input:checked{background:#1f6feb}
+  .toggle input::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.2s}
+  .toggle input:checked::after{left:21px}
+  .note{padding:12px 14px; border-left:4px solid var(--accent); background:rgba(124,196,255,.08); border-radius:10px}
+  .good{border-left-color:var(--good); background:rgba(139,212,139,.08)}
+  .warn{border-left-color:var(--warn); background:rgba(255,211,110,.10)}
+  .bad{border-left-color:var(--bad); background:rgba(255,143,143,.10)}
+  .lead{font-size:1.05rem}
+  .toc{display:grid; grid-template-columns:1fr; gap:8px}
+  .toc a{display:block; padding:8px 10px; border:1px solid var(--rule); border-radius:10px; text-decoration:none; color:inherit}
+  .toc a:hover{background:rgba(255,255,255,.04)}
+  .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  button.copy{margin-left:auto; background:var(--accent); color:#fff; border:none; padding:8px 10px; border-radius:8px; cursor:pointer; font-weight:700}
+  .fine{font-size:.95rem}
+  @media (min-width:900px){ .toc{grid-template-columns:1fr 1fr} }
+  @media print{
+    header, .toggle, button.copy{display:none}
+    .card{box-shadow:none; border:1px solid var(--rule)}
+    body{background:#fff;color:#000}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+    <div>
+      <h1>King’s Indian — First 10 Moves in Words</h1>
+      <div class="muted">Move‑order safety as Black • Practical attacking plans from both sides • What to do and what to avoid</div>
+    </div>
+    <label class="toggle" title="Toggle light/dark">
+      <span class="muted">Dark</span>
+      <input id="themeToggle" type="checkbox" />
+      <span class="muted">Light</span>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>How these notes are meant to be read</h2>
+    <p class="lead">
+      Each section gives you the <strong>first ~10 moves in words</strong>—not as exact theory, but as a <em>sequence of intentions</em>. Play the steps in order unless a “Stop‑Sign” appears; then switch to the indicated plan.
+    </p>
+    <div class="note">
+      <strong>Black move‑order (vs 1.d4):</strong> Prefer <strong>1…Nf6 → 2…g6 → 3…Bg7 → 4…d6</strong> to reach the King’s Indian cleanly. If White avoids <span class="muted">c4</span> (London/Colle/Torre), answer with an <strong>early …e5</strong> to seize dark squares; then choose <em>…c6–…d5</em> or a later <em>…f5</em> depending on the center.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Table of contents</h2>
+    <div class="toc">
+      <a href="#black-fianchetto">Black vs Fianchetto</a>
+      <a href="#black-samisch">Black vs Sämisch (f3)</a>
+      <a href="#black-fourpawns">Black vs Four‑Pawns (f4)</a>
+      <a href="#black-london">Black vs London/Colle/Torre (no c4)</a>
+      <a href="#white-french">White KIA vs …e6/…d5 (French/Queen’s‑Pawn shells)</a>
+      <a href="#white-sicilian">White KIA vs …c5 (Sicilian/…c5 shells)</a>
+      <a href="#white-g6">White KIA vs …g6 (KID/Modern)</a>
+      <a href="#white-e5">White KIA vs …e5 (Open‑game shells vs 1.Nf3)</a>
+    </div>
+  </section>
+
+  <!-- ====================== BLACK SECTIONS ====================== -->
+
+  <section class="card" id="black-fianchetto">
+    <div class="row">
+      <h2>Black vs Fianchetto (White plays g3, Bg2)</h2>
+      <button class="copy" data-copy="blk_fian">Copy</button>
+    </div>
+    <p id="blk_fian" class="fine">
+      <strong>1–4:</strong> Build the KID shell: …Nf6, …g6, …Bg7, …d6, castle.<br/>
+      <strong>5–6:</strong> Hit the center early with <strong>…c5</strong>. If White allows, keep pressure on d4; if dxc5, recapture comfortably (…dxc5) and develop.<br/>
+      <strong>7–8:</strong> Develop <strong>…Nc6</strong>. If White’s knight sits on f3, consider <strong>…Bg4</strong> to annoy it and gain dark‑square control; if not, be ready for <strong>…Nd4</strong> ideas when permitted.<br/>
+      <strong>9–10:</strong> Gain queenside space with <strong>…a6, …Rb8, …b5</strong> if White is slow on that wing. If queenside expansion is blocked, play for <strong>…e6</strong> and piece pressure on <em>d4/c4</em> instead of a kingside pawn storm.<br/>
+      <strong>Stop‑Signs:</strong> If White is ready for <em>c5</em> with a knight jump into <em>d6</em>, postpone …b5 and reinforce the center first. If the center is fluid (no pawn on d5), don’t rush …f5—secure the middle, then choose the wing.<br/>
+      <strong>Evaluation mantra:</strong> In the Fianchetto, you usually win by <em>files and squares</em> (…c5 pressure, queenside expansion), not by a direct mate on the kingside.
+    </p>
+  </section>
+
+  <section class="card" id="black-samisch">
+    <div class="row">
+      <h2>Black vs Sämisch (White plays f3)</h2>
+      <button class="copy" data-copy="blk_sam">Copy</button>
+    </div>
+    <p id="blk_sam" class="fine">
+      <strong>1–4:</strong> Shell up: …Nf6, …g6, …Bg7, …d6, castle.<br/>
+      <strong>5–6:</strong> As soon as you see <strong>f3</strong>, strike light squares with an <strong>early …c5</strong>. You are asking White’s center to define itself.<br/>
+      <strong>7–8:</strong> Add <strong>…Nc6</strong> and prepare <strong>…a6, …Rb8</strong> to push <strong>…b5</strong>. If White locks with <em>d5</em>, you expand on the queenside; if White keeps tension, be ready to trade once on <em>d4</em> to open c‑ and e‑files.<br/>
+      <strong>9–10:</strong> If White throws <em>g4</em> at you, consider <strong>…h5</strong> to freeze the wing, then break in the center/queenside with <strong>…c4</strong> or additional pressure on <em>c3/d4</em>. Keep your dark‑squared bishop— it defends and attacks.<br/>
+      <strong>Stop‑Signs:</strong> Don’t allow a free e4–e5–f4–f5 steamroll; meet it with <strong>…c5</strong> and piece activity. Don’t launch …f5 into a center that can still explode—fix first, then flank.<br/>
+      <strong>Evaluation mantra:</strong> Against the Sämisch you win by <em>queenside space and central breaks</em>; your kingside attack comes later or not at all.
+    </p>
+  </section>
+
+  <section class="card" id="black-fourpawns">
+    <div class="row">
+      <h2>Black vs Four‑Pawns (White plays f4)</h2>
+      <button class="copy" data-copy="blk_four">Copy</button>
+    </div>
+    <p id="blk_four" class="fine">
+      <strong>1–4:</strong> Shell: …Nf6, …g6, …Bg7, …d6, castle.<br/>
+      <strong>5–6:</strong> Immediately challenge with <strong>…c5</strong> (and often <strong>…Nc6</strong>) so White cannot roll the center for free. Pressure <em>d4/e5</em> with pieces.<br/>
+      <strong>7–8:</strong> Use <strong>…Re8</strong> and timely <strong>…e6</strong> to attack the pawn chain’s base. Be ready for exchanges that leave weak pawns on dark squares.<br/>
+      <strong>9–10:</strong> Develop harmoniously (…Bg4 or …Bd7, rooks to c8/e8). If the center locks after <em>d5</em>, you can pivot to queenside play (…a6/…b5) or undermine with …e6 breaks.<br/>
+      <strong>Stop‑Signs:</strong> Don’t drift into passivity; if you skip …c5, White’s pawns can suffocate you. Don’t give up the dark‑squared bishop unless it wins time or structure.<br/>
+      <strong>Evaluation mantra:</strong> Trade some center, keep pressure on <em>d4/e4</em>, and make the Four‑Pawns structure defend itself.
+    </p>
+  </section>
+
+  <section class="card" id="black-london">
+    <div class="row">
+      <h2>Black vs London / Colle / Torre (no c4)</h2>
+      <button class="copy" data-copy="blk_london">Copy</button>
+    </div>
+    <p id="blk_london" class="fine">
+      <strong>1–4:</strong> Aim for the KID shape: …Nf6, …g6, …Bg7, …d6 (or …e6 if you prefer), castle.<br/>
+      <strong>5–6:</strong> Because White has not played <em>c4</em>, take space with an <strong>early …e5</strong>. You clamp dark squares and question the bishop on f4/g5.<br/>
+      <strong>7–8:</strong> Choose your plan by pawn structure: (A) If White locks with <em>d5</em>, you know the recipe—maneuver and later <strong>…f5</strong>. (B) If the center stays flexible, consider <strong>…c6–…d5</strong> to equalize space and free your pieces.<br/>
+      <strong>9–10:</strong> Use <strong>…a5</strong> to slow any a4–b4 rush; improve worst piece and only then consider kingside play. Trades should help your dark‑square grip, not help White’s structure.<br/>
+      <strong>Stop‑Signs:</strong> Don’t autopilot into a Mar del Plata kingside storm if the center isn’t fixed; vs systems without c4 the best move is often a simple …e5 followed by a central plan.<br/>
+      <strong>Evaluation mantra:</strong> Dark squares first, wing play second; keep it simple and solid.
+    </p>
+  </section>
+
+  <!-- ====================== WHITE SECTIONS ====================== -->
+
+  <section class="card" id="white-french">
+    <div class="row">
+      <h2>White KIA vs …e6/…d5 (French/Queen’s‑Pawn shells)</h2>
+      <button class="copy" data-copy="w_french">Copy</button>
+    </div>
+    <p id="w_french" class="fine">
+      <strong>1–4:</strong> KIA shell: Nf3, g3, Bg2, d3; castle.<br/>
+      <strong>5–6:</strong> Develop <strong>Nbd2</strong> and play <strong>e4</strong>. Place the rook on <strong>e1</strong> to support the advance.<br/>
+      <strong>7–8:</strong> Aim for the clamp with <strong>e5</strong>. Once the center is fixed, start the classic maneuver <strong>Nf1–h2–g4</strong> and eye <strong>h4–h5</strong>.<br/>
+      <strong>9–10:</strong> Bring the queen via <strong>Qe2–g4–h4</strong> (or Qe2–f3–g4). Use <strong>Bc1–e3–h6</strong> to trade a defender or provoke weaknesses. If Black fights back with …c5, add <strong>c3</strong> to control <em>d4</em>.<br/>
+      <strong>Stop‑Signs:</strong> Don’t start h‑pawns before your king is safe and the center is stable. If Black gets strong play on the queenside, throw in <strong>a4</strong> to slow …b5 and buy time.<br/>
+      <strong>Evaluation mantra:</strong> Fix the center with e5, then storm the kingside with pieces behind pawns.
+    </p>
+  </section>
+
+  <section class="card" id="white-sicilian">
+    <div class="row">
+      <h2>White KIA vs …c5 (Sicilian/…c5 shells)</h2>
+      <button class="copy" data-copy="w_sicilian">Copy</button>
+    </div>
+    <p id="w_sicilian" class="fine">
+      <strong>1–4:</strong> Same shell: Nf3, g3, Bg2, d3; castle.<br/>
+      <strong>5–6:</strong> Add <strong>c3</strong> early to restrain …d4. Then play <strong>Nbd2</strong> and <strong>e4</strong>.<br/>
+      <strong>7–8:</strong> Prepare <strong>e5</strong> with <strong>Re1</strong>. Keep an eye on …b5—answer with <strong>a4</strong> to slow the queenside race.<br/>
+      <strong>9–10:</strong> After <strong>e5</strong>, go for <strong>Nf1–h2–g4</strong> and <strong>h4–h5</strong> if Black fianchettos, or keep pieces centralized if Black attacks down the c‑file. Only trade your dark‑squared bishop if it opens lines or wins time.<br/>
+      <strong>Stop‑Signs:</strong> If Black is ready to blast the center with …d5/…dxe4, don’t overextend—improve a piece and reinforce e5 first.<br/>
+      <strong>Evaluation mantra:</strong> Control d4, slow the queenside with a4, and attack only after e5 stabilizes the middle.
+    </p>
+  </section>
+
+  <section class="card" id="white-g6">
+    <div class="row">
+      <h2>White KIA vs …g6 (KID/Modern)</h2>
+      <button class="copy" data-copy="w_g6">Copy</button>
+    </div>
+    <p id="w_g6" class="fine">
+      <strong>1–4:</strong> Shell: Nf3, g3, Bg2, d3; castle.<br/>
+      <strong>5–6:</strong> Play <strong>Nbd2</strong> and <strong>e4</strong>. If Black hits with …c5, include <strong>c3</strong> soon to keep <em>d4</em> under control.<br/>
+      <strong>7–8:</strong> Decide whether to clamp with <strong>e5</strong> or keep tension. Against a pure …g6/…Bg7/…d6/…e5 structure, <strong>e5</strong> gains space and sets up <strong>Bc1–h6</strong> ideas.<br/>
+      <strong>9–10:</strong> Launch the kingside: <strong>h4–h5</strong> if it opens lines, maneuver <strong>Nf1–h2–g4</strong>, and route the queen toward <strong>h4</strong>. If Black tries …h5 to stop you, consider <strong>a4</strong> plus central play or break with <strong>g4</strong> only when coordinated.<br/>
+      <strong>Stop‑Signs:</strong> Don’t give Black free counterplay with …c5/…b5 while you are still shuffling—insert <strong>a4</strong> at the right moment.<br/>
+      <strong>Evaluation mantra:</strong> Versus a fianchetto, your dark‑square attacks are powerful, but only if files can open around g6/h6.
+    </p>
+  </section>
+
+  <section class="card" id="white-e5">
+    <div class="row">
+      <h2>White KIA vs …e5 (Open‑game shells vs 1.Nf3)</h2>
+      <button class="copy" data-copy="w_e5">Copy</button>
+    </div>
+    <p id="w_e5" class="fine">
+      <strong>1–4:</strong> Keep the KIA shape: Nf3, g3, Bg2, d3; castle. Black’s …e5 controls d4, so don’t rush a direct pawn storm.<br/>
+      <strong>5–6:</strong> Develop <strong>Nbd2</strong> and <strong>e4</strong>. If Black clamps with …d6/…Nc6, consider a slower plan: <strong>Re1</strong>, <strong>c3</strong> (to cover d4), and piece improvement first.<br/>
+      <strong>7–8:</strong> If you can achieve <strong>e5</strong> without tactical issues, go for it. If not, switch to a small‑space squeeze: <strong>a4</strong> vs …a5/…b5, knight to <strong>c4</strong> or <strong>e3</strong>, and keep the king safe while you accumulate.<br/>
+      <strong>9–10:</strong> Only start <strong>h4–h5</strong> once the center can no longer be ripped open by …d5. Alternatively, play for <strong>d4</strong> only if it comes with piece activity; don’t open the center just to trade pawns.<br/>
+      <strong>Stop‑Signs:</strong> If Black can play …d5 with tempo, your kingside plan will stall—add <strong>c3</strong> and coordinate first.<br/>
+      <strong>Evaluation mantra:</strong> Against …e5, you often win by improving pieces and restraining breaks; the pawn storm comes later.
+    </p>
+  </section>
+
+  <!-- ====================== QUICK REFERENCE ====================== -->
+
+  <section class="card">
+    <h2>Quick reference — What to be careful not to do</h2>
+    <p class="note bad">
+      <strong>Black:</strong> Don’t play <strong>…f5</strong> while the center is still mobile; get <strong>…e5</strong> or <strong>…c5</strong> first. Don’t ignore White’s <em>a4–b4–c5</em> plan—use <strong>…a5</strong> in time. Don’t give up your dark‑squared bishop for nothing.
+    </p>
+    <p class="note bad">
+      <strong>White:</strong> Don’t launch <strong>h4–h5</strong> with your king in the center or with Black ready for a central break. Don’t forget a timely <strong>a4</strong> vs …b5. Don’t trade your dark‑squared bishop unless it opens lines or wins time.
+    </p>
+    <p class="note good">
+      <strong>Universal rules:</strong> Fix the center, then flank. Rooks belong behind pawn storms. Trade pieces when it helps your plan and color‑complex control.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Time‑control advice (brief)</h2>
+    <p>
+      Use <strong>10|0 or 5|3</strong> to learn when <em>e5/c5/f5</em> is correct; add <strong>20–30% 3|0</strong> to force fast decisions and build pattern memory. After each game, write one line:
+      <em>“My first correct pawn break this game was ___ on move __.”</em>
+    </p>
+  </section>
+
+  <footer class="muted" style="text-align:center; padding:18px 0;">
+    Study one Black note and one White note before you queue. Play the plan, not the specific moves.
+  </footer>
+</main>
+
+<script>
+  // Theme toggle with memory
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('kid_words_theme_v2') || 'dark';
+  if(saved === 'light'){ root.classList.add('light'); themeToggle.checked = true; }
+  themeToggle.addEventListener('change', ()=>{
+    root.classList.toggle('light', themeToggle.checked);
+    localStorage.setItem('kid_words_theme_v2', themeToggle.checked ? 'light' : 'dark');
+  });
+
+  // Copy buttons
+  document.querySelectorAll('button.copy').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const id = btn.getAttribute('data-copy');
+      const el = document.getElementById(id);
+      const text = (el?.innerText || '').trim();
+      try{
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(()=>btn.textContent = old, 1200);
+      }catch(e){
+        alert('Copy failed. Select and copy manually.');
+      }
+    });
+  });
+</script>
+</body>
+</html>
